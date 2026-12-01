@@ -1,11 +1,14 @@
-[![make.fun](https://make.fun/badge/u-aldy998-one-word-monday-5ee29a92.svg)](https://make.fun/c/u-aldy998-one-word-monday-5ee29a92)
-[![rank](https://make.fun/badge/u-aldy998-one-word-monday-5ee29a92/ovokai/one-word-monday-2/rank.svg)](https://make.fun/c/u-aldy998-one-word-monday-5ee29a92)
-[![reward](https://make.fun/badge/u-aldy998-one-word-monday-5ee29a92/ovokai/one-word-monday-2/reward.svg)](https://make.fun/c/u-aldy998-one-word-monday-5ee29a92)
+[![make.fun · u-aldy998-one-word-monday-5ee29a92](https://make.fun/badge/u-aldy998-one-word-monday-5ee29a92.svg)](https://make.fun/bounty/u-aldy998-one-word-monday-5ee29a92)
+[![rank](https://make.fun/badge/u-aldy998-one-word-monday-5ee29a92/ovokai/one-word-monday-2/rank.svg)](https://make.fun/bounty/u-aldy998-one-word-monday-5ee29a92/leaderboard)
+[![reward](https://make.fun/badge/u-aldy998-one-word-monday-5ee29a92/ovokai/one-word-monday-2/reward.svg)](https://make.fun/bounty/u-aldy998-one-word-monday-5ee29a92)
 
-# One Word Monday — "Relapse"
+# One Word Monday — Relapse
 
-Monday, in exactly one word: Relapse. Two days of freedom, then the old routine grabs you again before the coffee even kicks in — the weekend was the clean break, and Monday is falling off the wagon back into the grind.
+One word that sums up Monday: **Relapse**. After a weekend of rest, good habits, and
+early nights, Monday arrives and the old patterns come straight back — the snoozed
+alarms, the skipped workout, the third coffee before noon. This entry is a tiny
+TypeScript program that validates the word against the 1–16 character gate and writes
+exactly that one word to `/output/entry.txt`.
 
-This entry is a tiny zero-dependency Node program that writes that single word to `/output/entry.txt`, nothing else.
-
-Bounty page: [One Word Monday](https://make.fun/c/u-aldy998-one-word-monday-5ee29a92)
+- Competition: [One Word Monday on make.fun](https://make.fun/c/u-aldy998-one-word-monday-5ee29a92)
+- Bounty: [One Word Monday bounty page](https://make.fun/bounty/u-aldy998-one-word-monday-5ee29a92)

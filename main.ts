@@ -1,38 +1,53 @@
-// One Word Monday — entry program.
-// Writes exactly one word to /output/entry.txt: the word that sums up Monday.
-//
-// Step 1: Import only Node's standard library (no dependencies at all).
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+// One Word Monday — single-word entry generator
+// Competition: https://make.fun/c/u-aldy998-one-word-monday-5ee29a92
+// The entry is exactly one word that sums up Monday.
 
-// Step 2: Hold the entry word as one fixed string.
-// "Relapse" — Monday is the relapse: two free days of being yourself, then
-// the old habit grabs you again before the coffee even kicks in.
+import * as fs from "node:fs";
+import * as path from "node:path";
+
+// Step 1: Fix the chosen word as a single constant. It must be one word,
+//         1-16 characters, and contain at least one non-whitespace character.
 const WORD = "Relapse";
 
-// Step 3: Validate the word against the competition gate before writing
-// anything: it must be UTF-8 text of 1 to 16 characters, not only whitespace.
-const chars = [...WORD];
-if (chars.length < 1 || chars.length > 16) {
-  throw new Error(`word must be 1-16 characters, got ${chars.length}`);
-}
-if (WORD.trim().length === 0) {
-  throw new Error("word must not be only whitespace");
-}
-if (/\s/.test(WORD)) {
-  throw new Error("word must be a single word with no whitespace");
-}
-
-// Step 4: Prepare the output directory without deleting it.
-// Only clear files inside /output; never remove /output itself.
-const OUT_DIR = "/output";
-mkdirSync(OUT_DIR, { recursive: true });
-for (const name of readdirSync(OUT_DIR)) {
-  rmSync(join(OUT_DIR, name), { recursive: true, force: true });
+// Step 2: Validate the word before writing anything.
+//         - Length must be within the 1-16 character gate.
+//         - It must not be empty or only whitespace.
+//         - It must contain no internal whitespace (a single word, not a phrase).
+function validateWord(word: string): void {
+  if (word.length < 1 || word.length > 16) {
+    throw new Error(
+      `Word rejected by the 1-16 character gate: got ${word.length} characters for ${JSON.stringify(word)}; the entry must be a single word of 1 to 16 characters.`
+    );
+  }
+  if (word.trim().length === 0) {
+    throw new Error("Invalid word: the word must not be empty or whitespace only.");
+  }
+  if (/\s/.test(word)) {
+    throw new Error("Invalid word: the entry must be a single word with no spaces.");
+  }
 }
 
-// Step 5: Write exactly the word to /output/entry.txt with no trailing
-// newline, then log what was written so the run is easy to verify.
-const outPath = join(OUT_DIR, "entry.txt");
-writeFileSync(outPath, WORD, "utf8");
-console.log(`Wrote ${JSON.stringify(WORD)} (${chars.length} chars) to ${outPath}`);
+// Step 3: Prepare the output directory /output WITHOUT deleting it.
+//         Create it if missing; if it already exists, leave it in place.
+const OUTPUT_DIR = "/output";
+const OUTPUT_FILE = path.join(OUTPUT_DIR, "entry.txt");
+fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+
+// Step 4: Validate, then write exactly the word to /output/entry.txt
+//         with no trailing newline and no extra content.
+validateWord(WORD);
+fs.writeFileSync(OUTPUT_FILE, WORD, "utf8");
+
+// Step 5: Log what was written so the run is auditable, and re-read the
+//         file to confirm the on-disk content matches the word exactly.
+const written = fs.readFileSync(OUTPUT_FILE, "utf8");
+if (written !== WORD) {
+  throw new Error(
+    `Verification failed: /output/entry.txt contains ${JSON.stringify(written)}, expected ${JSON.stringify(WORD)}.`
+  );
+}
+console.log(`Wrote ${WORD.length}-character word to ${OUTPUT_FILE}: ${written}`);
+
+// Step 6: Final gate summary — the entry file now holds exactly one word,
+//         7 characters, no trailing newline, ready for the platform check.
+console.log("Entry gate satisfied: 1 word, 1-16 characters, non-whitespace.");
